@@ -60,7 +60,7 @@ def load_index(catalogue_path, plots):
 
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
-default_catalogue = next(name for name in ("films_expanded.json", "films_cmu.json", "films.json")
+default_catalogue = next(name for name in ("films_expanded.json", "films_cmu.json", "films_public.json", "films.json")
                          if (DATA_DIR / name).exists())
 catalogue_name = os.environ.get("FILM_CATALOGUE", default_catalogue)
 catalogue_path = DATA_DIR / catalogue_name

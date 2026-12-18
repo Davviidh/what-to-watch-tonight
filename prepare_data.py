@@ -6,10 +6,16 @@ import io
 import json
 import math
 import re
+import shutil
+import tarfile
+import tempfile
+import zlib
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
+
+import httpx
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -18,7 +24,102 @@ data_dir = DATA_DIR / "raw" / "MovieSummaries"
 output_path = DATA_DIR / "films_cmu.json"
 
 
-def load_metadata(path):
+CMU_URL = "https://www.cs.cmu.edu/~ark/personas/data/MovieSummaries.tar.gz"
+IMDB_URL = "https://datasets.imdbws.com/"
+TMDB_URL = "https://www.kaggle.com/api/v1/datasets/download/asaniczka/tmdb-movies-dataset-2023-930k-movies"
+
+
+def download(url, path):
+    """Stream one archive and only publish it once it passes format checks."""
+    if path.is_file() and path.stat().st_size:
+        return
+    print(f"Downloading {path.name}...", flush=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        partial = Path(tmp) / path.name
+        with httpx.stream("GET", url, follow_redirects=True, timeout=90,
+                          headers={"Accept-Encoding": "identity"}) as response:
+            response.raise_for_status()
+            with partial.open("wb") as out:
+                for count, chunk in enumerate(response.iter_raw(chunk_size=1024 * 1024), 1):
+                    out.write(chunk)
+                    if count % 10 == 0:
+                        print(f"  {count} MiB received", flush=True)
+        if path.suffix == ".zip":
+            with ZipFile(partial) as archive:
+                if not any(name.endswith(".csv") for name in archive.namelist()):
+                    raise ValueError("Missing TMDB CSV")
+        elif path.name.endswith(".tsv.gz"):
+            with gzip.open(partial, "rb") as stream:
+                if not stream.readline(4096).startswith(b"tconst\t"):
+                    raise ValueError("Invalid IMDb table")
+                while stream.read(1024 * 1024):
+                    pass  # Reading to EOF checks the gzip checksum.
+        partial.replace(path)
+
+
+def fetch_cmu():
+    names = ("movie.metadata.tsv", "plot_summaries.txt")
+    if all((data_dir / name).is_file() for name in names):
+        return
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=data_dir) as tmp:
+        archive = Path(tmp) / "MovieSummaries.tar.gz"
+        download(CMU_URL, archive)
+        with tarfile.open(archive, "r:gz") as source:
+            for member in source:
+                name = Path(member.name).name
+                if name not in names or not member.isfile() or (data_dir / name).exists():
+                    continue
+                with source.extractfile(member) as stream, (Path(tmp) / name).open("wb") as out:
+                    shutil.copyfileobj(stream, out)
+                (Path(tmp) / name).replace(data_dir / name)
+    if not all((data_dir / name).is_file() for name in names):
+        raise ValueError("Missing CMU files")
+
+
+def save_catalogue(path, records):
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        partial = Path(tmp) / path.name
+        partial.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+        partial.replace(path)
+
+
+def ensure_catalogue():
+    """Prepare the rated catalogue once. Keep completed stages for the next launch."""
+    expanded = DATA_DIR / "films_expanded.json"
+    if expanded.is_file():
+        return expanded.name
+
+    print("First-run setup: about 550 MiB from CMU, IMDb and Kaggle for personal use.")
+    print("Information courtesy of IMDb (https://www.imdb.com). Used with permission.")
+    stage = "CMU"
+    try:
+        if not output_path.exists():
+            fetch_cmu()
+        stage = "IMDb"
+        for name in ("title.basics.tsv.gz", "title.ratings.tsv.gz"):
+            download(IMDB_URL + name, DATA_DIR / "raw" / "IMDb" / name)
+        if not output_path.exists():
+            stage = "CMU and IMDb matching"
+            print("Matching films to IMDb ratings. This can take a few minutes...", flush=True)
+            build_cmu()
+        stage = "TMDB via Kaggle"
+        archive = DATA_DIR / "raw" / "tmdb.zip"
+        download(TMDB_URL, archive)
+        print("Adding recent films...", flush=True)
+        expand(archive)
+        return expanded.name
+    except (httpx.HTTPError, OSError, EOFError, tarfile.TarError, BadZipFile,
+            csv.Error, ValueError, KeyError, zlib.error) as error:
+        detail = f"HTTP {error.response.status_code}" if isinstance(error, httpx.HTTPStatusError) else type(error).__name__
+        print(f"Setup stopped at {stage} ({detail}). Retrying on the next launch.")
+        if stage == "TMDB via Kaggle":
+            print("You can also place the Kaggle ZIP at data/raw/tmdb.zip.")
+        return output_path.name if output_path.is_file() else None
+
+
+def load_metadata(path, *, public=False):
     """Look up each film's title and runtime by its Wikipedia ID."""
     metadata = {}
     
@@ -46,6 +147,10 @@ def load_metadata(path):
                     "genres": list(json.loads(row[8]).values()) if len(row) > 8 and row[8] else [],
                 }
 
+                if public:
+                    metadata[movie_id]["wikipedia_id"] = movie_id
+                    metadata[movie_id]["revenue"] = int(row[4]) if row[4].isdigit() else 0
+
     return metadata
 
 
@@ -70,6 +175,26 @@ def load_films(path, metadata):
             })
 
     return films
+
+
+def build_public():
+    """Export a shareable subset using only CMU fields, ordered by reported revenue."""
+    metadata = load_metadata(data_dir / "movie.metadata.tsv", public=True)
+    films = load_films(data_dir / "plot_summaries.txt", metadata)
+    selected = {}
+    for film in sorted(films, key=lambda f: -f["revenue"]):
+        if (film["year"].isdigit() and 1888 <= int(film["year"]) <= 2012
+                and film["genres"] and film["revenue"]
+                and 60 <= film["runtime_minutes"] <= 360 and len(film["plot"]) >= 60):
+            film.pop("revenue")
+            selected.setdefault((film["title"].casefold(), film["year"]), film)
+        if len(selected) == 4000:
+            break
+    if len(selected) != 4000:
+        raise ValueError(f"Only {len(selected)} eligible movies in this CMU snapshot.")
+    path = DATA_DIR / "films_public.json"
+    path.write_text(json.dumps(list(selected.values()), ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
 
 
 def title_key(title, year):
@@ -135,20 +260,13 @@ def build_cmu():
     films = load_films(data_dir / "plot_summaries.txt", metadata)
 
     if not films:
-        raise SystemExit("No films with both a plot and a valid runtime were found.")
+        raise ValueError("No films with both a plot and a valid runtime were found.")
 
     add_imdb_ratings(films)
     catalogue = select_catalogue(films)
 
-    output_path.write_text(
-        json.dumps(catalogue, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
-    print(f"Found {len(films):,} films with a plot and runtime.")
+    save_catalogue(output_path, catalogue)
     print(f"Saved {len(catalogue)} films to {output_path.name}.")
-    print("\nFirst imported film:")
-    print(json.dumps(catalogue[0], ensure_ascii=False, indent=2))
 
 
 def imdb_movies():
@@ -228,22 +346,25 @@ def select(pool, count=2000):
 def expand(archive):
     base = json.loads((DATA_DIR / "films_cmu.json").read_text(encoding="utf-8"))
     additions = select(candidates(archive, imdb_movies(), base, date.today()))
-    if not additions:
-        raise SystemExit("No matching films found. Check the input datasets.")
+    if len(additions) != 2000:
+        raise ValueError("Expected 2,000 matching films. Check the input datasets.")
     output = DATA_DIR / "films_expanded.json"
-    output.write_text(json.dumps(base + additions, ensure_ascii=False, indent=2), encoding="utf-8")
+    save_catalogue(output, base + additions)
     print(f"Added {len(additions)} films. Saved {len(base) + len(additions)} to {output.name}.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("catalogue", choices=["cmu", "expanded"])
+    parser.add_argument("catalogue", choices=["public", "cmu", "expanded"])
     parser.add_argument("archive", nargs="?", type=Path, help="TMDB movies ZIP for expanded")
     args = parser.parse_args()
-    if args.catalogue == "cmu":
+    if args.catalogue in {"public", "cmu"}:
         if args.archive:
             parser.error("Only expanded uses the TMDB archive.")
-        build_cmu()
+        if args.catalogue == "public":
+            build_public()
+        else:
+            build_cmu()
     elif args.archive:
         expand(args.archive)
     else:

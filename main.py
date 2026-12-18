@@ -112,7 +112,8 @@ If none fit, return []. Output only the list."""
 def print_film(rank, film):
     year = f" ({film['year']})" if film.get("year") else ""
     print(f"\n[{rank}] {film['title']}{year} ({film['runtime_minutes']:g} min)")
-    print(imdb_summary(film))
+    if film.get("imdb_rating") is not None:
+        print(imdb_summary(film))
     print(f"Plot excerpt: {film['plot']}")
 
 
@@ -147,7 +148,10 @@ def recommend(query, time_limit, local=False, *, method="hybrid"):
             return
         eligible.sort(key=lambda film: (film.get("imdb_rating") or 0, film.get("imdb_votes") or 0),
                       reverse=True)
-        print("Genre matches, ranked by IMDb rating:")
+        if any(film.get("imdb_rating") is not None for film in eligible):
+            print("Genre matches, ranked by IMDb rating:")
+        else:
+            print("Genre matches in catalogue order:")
         for rank, film in enumerate(eligible[:3], start=1):
             print_film(rank, film)
         return
@@ -270,6 +274,13 @@ if __name__ == "__main__":
         retrieval.use_catalogue("films.json")
         success = run_tests()
         raise SystemExit(0 if success else 1)
+
+    if not os.getenv("FILM_CATALOGUE") and retrieval.catalogue_name != "films_expanded.json":
+        from prepare_data import ensure_catalogue
+
+        catalogue = ensure_catalogue()
+        if catalogue:
+            retrieval.use_catalogue(catalogue)
 
     print(f"Loaded {len(retrieval.films):,} films from {retrieval.catalogue_name}.")
     while True:
