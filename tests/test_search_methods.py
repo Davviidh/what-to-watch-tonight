@@ -1,0 +1,35 @@
+"""Verify story search routing without loading a model or contacting OpenRouter."""
+import os
+import unittest
+from unittest.mock import patch
+
+import semantic_search as app
+
+
+class SearchMethodTests(unittest.TestCase):
+    def setUp(self):
+        self.query = "a mystery aboard a train"
+        self.enterContext(patch.dict(os.environ, OPENROUTER_API_KEY="test"))
+        self.enterContext(patch("builtins.print"))
+        self.enterContext(patch.object(app, "story_index", return_value=(None, None)))
+        self.hybrid = self.enterContext(patch.object(app, "rank_hybrid", return_value=[(0.03, 0)]))
+        self.semantic = self.enterContext(patch.object(app, "rank_stories", return_value=[(0.03, 0)]))
+        self.groq = self.enterContext(patch.object(app, "ask_groq", return_value="[1]"))
+
+    def test_default_only_calls_groq_for_selection(self):
+        app.recommend(self.query, 200)
+        self.hybrid.assert_called_once()
+        self.semantic.assert_not_called()
+        self.groq.assert_called_once()
+
+    def test_experiment_rewrites_then_selects(self):
+        self.groq.side_effect = ['["railway mystery", "crime on a train"]', "[1]"]
+        app.recommend(self.query, 200, method="multi")
+        self.hybrid.assert_not_called()
+        self.assertEqual(self.semantic.call_args.args[4], ["railway mystery", "crime on a train"])
+        self.assertEqual(self.groq.call_count, 2)
+
+    def test_local_never_calls_groq(self):
+        app.recommend(self.query, 200, local=True)
+        self.hybrid.assert_called_once()
+        self.groq.assert_not_called()

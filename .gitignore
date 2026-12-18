@@ -1,0 +1,16 @@
+.embedding_cache/
+__pycache__/
+.DS_Store
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+data/raw/
+data/films_cmu.json
+data/films_expanded.json
+results/
+*.zip
+*.tar.gz

@@ -1,0 +1,27 @@
+[
+  {
+    "title": "The Lady Vanishes",
+    "runtime_minutes": 96,
+    "plot": "A young woman investigates the disappearance of a passenger on a train."
+  },
+  {
+    "title": "Rear Window",
+    "runtime_minutes": 112,
+    "plot": "A photographer confined to his apartment watches his neighbors and suspects a crime."
+  },
+  {
+    "title": "Toy Story",
+    "runtime_minutes": 81,
+    "plot": "A cowboy toy feels threatened when a new space ranger becomes his owner's favorite."
+  },
+  {
+    "title": "Brief Encounter",
+    "runtime_minutes": 86,
+    "plot": "A married woman meets a doctor at a railway station. Their chance meetings grow into a romance."
+  },
+  {
+    "title": "Run Lola Run",
+    "runtime_minutes": 81,
+    "plot": "A young woman races through Berlin to find money for her boyfriend within twenty minutes."
+  }
+]

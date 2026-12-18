@@ -1,0 +1,683 @@
+[
+  {
+    "split": "dev",
+    "category": "keywords",
+    "query": "a whodunit involving a midwife and a Russian-language diary",
+    "time_limit": 110,
+    "references": {
+      "tt0765443": "Eastern Promises"
+    },
+    "reason": "A midwife finds a Russian-language diary on a young woman's body.",
+    "rewrites": [
+      "a mystery about a midwife and a journal written in Russian",
+      "a midwife investigates a crime involving a Russian diary"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "keywords",
+    "query": "a story about a runaway ostrich",
+    "time_limit": 97,
+    "references": {
+      "tt0997246": "The Song of Sparrows"
+    },
+    "reason": "An ostrich escapes from the farm where Karim works.",
+    "rewrites": [
+      "an ostrich gets loose",
+      "an escaped ostrich goes missing"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "genre_runtime",
+    "query": "horror movie with an Antarctic research station",
+    "time_limit": 110,
+    "references": {
+      "tt0084787": "The Thing"
+    },
+    "reason": "A helicopter lands at a research station in Antarctica.",
+    "rewrites": [
+      "a scientific base in Antarctica",
+      "a polar research outpost in the Antarctic"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "paraphrase",
+    "query": "a man finds work but needs a bike before he can start",
+    "time_limit": 90,
+    "references": {
+      "tt0040522": "Bicycle Thieves"
+    },
+    "reason": "Antonio needs a bicycle to accept a job posting advertisements.",
+    "rewrites": [
+      "a man needs a bicycle to take a new job",
+      "a job offer depends on finding a bike"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "genre_runtime",
+    "query": "science fiction movie with thieves stealing secrets while someone sleeps",
+    "time_limit": 150,
+    "references": {
+      "tt1375666": "Inception"
+    },
+    "reason": "The partners extract information from targets by entering their dreams.",
+    "rewrites": [
+      "criminals take information from a sleeping person",
+      "secrets are stolen during dreams"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "paraphrase",
+    "query": "someone's ordinary life is secretly entertainment for millions",
+    "time_limit": 105,
+    "references": {
+      "tt0120382": "The Truman Show"
+    },
+    "reason": "His life is broadcast live worldwide without his knowledge.",
+    "rewrites": [
+      "a person is unaware that a huge audience watches their daily routine",
+      "someone is secretly filmed for a mass audience"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "genre_runtime",
+    "query": "thriller movie with someone listening in on other people's lives",
+    "time_limit": 140,
+    "references": {
+      "tt0071360": "The Conversation",
+      "tt0405094": "The Lives of Others"
+    },
+    "reason": "One excerpt follows a surveillance specialist; the other describes officers bugging a home.",
+    "rewrites": [
+      "someone secretly eavesdropping on private conversations",
+      "surveillance and spying on people's private lives"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "paraphrase",
+    "query": "an animated story about a machine from space that can't remember its past",
+    "time_limit": 90,
+    "references": {
+      "tt0129167": "The Iron Giant"
+    },
+    "reason": "An alien robot crashes on Earth with no memory.",
+    "rewrites": [
+      "a cartoon about an extraterrestrial machine with amnesia",
+      "an animated adventure about an alien robot with no memory"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "complex",
+    "query": "a mix-up lands an advertising executive in the hands of kidnappers",
+    "time_limit": 135,
+    "references": {
+      "tt0053125": "North by Northwest"
+    },
+    "reason": "Thornhill works in advertising and is abducted after being mistaken for another man.",
+    "rewrites": [
+      "an ad executive is abducted by mistake",
+      "mistaken identity leads to the kidnapping of a man in advertising"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "complex",
+    "query": "a bedtime adventure told to a kid who's ill",
+    "time_limit": 100,
+    "references": {
+      "tt0093779": "The Princess Bride"
+    },
+    "reason": "A grandfather reads the framing story to a sick boy in bed.",
+    "rewrites": [
+      "a sick child listens to an adventure story",
+      "a tale of adventure is read to a child in bed"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "paraphrase",
+    "query": "a man who takes pictures for a living gets hurt and is stuck indoors",
+    "time_limit": 113,
+    "references": {
+      "tt0047396": "Rear Window"
+    },
+    "reason": "A professional photographer is confined to his apartment after breaking his leg.",
+    "rewrites": [
+      "an injured photographer cannot leave home",
+      "a professional photographer is housebound after an accident"
+    ]
+  },
+  {
+    "split": "dev",
+    "category": "no_match",
+    "query": "documentary movie with deep-sea coral reef restoration",
+    "time_limit": 55,
+    "references": {},
+    "reason": "Neither eligible short documentary excerpt supports coral reef restoration.",
+    "rewrites": [
+      "repairing damaged coral reefs in deep water",
+      "underwater conservation work to restore deep ocean corals"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a prison story about a banker named Andy Dufresne",
+    "time_limit": 150,
+    "references": {
+      "tt0111161": "The Shawshank Redemption"
+    },
+    "reason": "Andy is a banker sentenced to prison.",
+    "rewrites": [
+      "banker Andy Dufresne goes to jail",
+      "the incarceration of Andy Dufresne, a banker"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a film about American soldiers landing on Omaha Beach",
+    "time_limit": 180,
+    "references": {
+      "tt0120815": "Saving Private Ryan"
+    },
+    "reason": "American troops land on Omaha Beach during the Normandy invasion.",
+    "rewrites": [
+      "US troops storm Omaha Beach",
+      "an American military landing at Omaha Beach"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "something about a computer programmer who is secretly a hacker",
+    "time_limit": 140,
+    "references": {
+      "tt0133093": "The Matrix"
+    },
+    "reason": "Thomas Anderson works as a programmer and secretly hacks as Neo.",
+    "rewrites": [
+      "a coder with a hidden life as a hacker",
+      "a software developer secretly hacks computers"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a story set in a Casablanca nightclub",
+    "time_limit": 110,
+    "references": {
+      "tt0034583": "Casablanca"
+    },
+    "reason": "Rick operates a nightclub in Casablanca.",
+    "rewrites": [
+      "a nightclub in the city of Casablanca",
+      "nightlife at a club in Casablanca"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a film about a factory worker on an assembly line",
+    "time_limit": 90,
+    "references": {
+      "tt0027977": "Modern Times"
+    },
+    "reason": "Chaplin works on an accelerating assembly line.",
+    "rewrites": [
+      "factory employee on a production line",
+      "an industrial worker doing assembly work"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a story about a magician making a bird vanish",
+    "time_limit": 135,
+    "references": {
+      "tt0482571": "The Prestige"
+    },
+    "reason": "A magician demonstrates a disappearing bird trick.",
+    "rewrites": [
+      "a magic trick with a disappearing bird",
+      "an illusionist makes a bird disappear"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a film about a cowboy doll named Woody",
+    "time_limit": 90,
+    "references": {
+      "tt0114709": "Toy Story"
+    },
+    "reason": "Woody is a pull-string cowboy doll.",
+    "rewrites": [
+      "a toy cowboy called Woody",
+      "Woody the cowboy toy"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "keywords",
+    "query": "a heist involving an armored car and bearer bonds",
+    "time_limit": 180,
+    "references": {
+      "tt0113277": "Heat"
+    },
+    "reason": "McCauley's crew steals bearer bonds in an armored car robbery.",
+    "rewrites": [
+      "armoured truck robbery for bearer bonds",
+      "thieves steal bonds from a security vehicle"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "someone tells strangers about his past while waiting for public transport",
+    "time_limit": 145,
+    "references": {
+      "tt0109830": "Forrest Gump"
+    },
+    "reason": "He recounts his life to strangers at a bus stop.",
+    "rewrites": [
+      "a man shares memories while waiting for a ride with strangers",
+      "strangers hear a man's life story at a transit stop"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "a brilliant young guy who earns a living cleaning a university",
+    "time_limit": 130,
+    "references": {
+      "tt0119217": "Good Will Hunting"
+    },
+    "reason": "Will is a genius who works as a janitor at MIT.",
+    "rewrites": [
+      "a gifted young campus cleaner",
+      "a young genius working as a college janitor"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "a kid's playthings feel forgotten once their owner heads off to university",
+    "time_limit": 110,
+    "references": {
+      "tt0435761": "Toy Story 3"
+    },
+    "reason": "Andy's toys feel abandoned as he leaves for college.",
+    "rewrites": [
+      "toys left behind when a child grows up and leaves for college",
+      "playthings feel abandoned by a college-bound owner"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "someone wakes up after floating through space for decades",
+    "time_limit": 145,
+    "references": {
+      "tt0090605": "Aliens"
+    },
+    "reason": "Ripley is revived after drifting in stasis for 57 years.",
+    "rewrites": [
+      "a person revived after many years adrift in space",
+      "a long space drift ends with awakening decades later"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "a guy desperate for some shut-eye whose doctor won't prescribe anything",
+    "time_limit": 140,
+    "references": {
+      "tt0137523": "Fight Club"
+    },
+    "reason": "The narrator has insomnia and his doctor refuses medication.",
+    "rewrites": [
+      "a man with sleepless nights denied medicine",
+      "an insomniac is refused sleeping pills"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "paraphrase",
+    "query": "an unlikely bond across a huge gap in wealth",
+    "time_limit": 120,
+    "references": {
+      "tt1675434": "Intouchables"
+    },
+    "reason": "A wealthy man and a poor young man become friends.",
+    "rewrites": [
+      "unexpected friendship between rich and poor",
+      "a friendship crosses social classes"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a crime boss dealing with favors on his daughter's wedding day",
+    "time_limit": 180,
+    "references": {
+      "tt0068646": "The Godfather"
+    },
+    "reason": "The head of a crime family hears requests at his daughter's wedding.",
+    "rewrites": [
+      "a mob leader handles requests as his daughter marries",
+      "a gangster grants an audience during a family wedding"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a family moving house takes the wrong turn and finds a deserted theme park",
+    "time_limit": 130,
+    "references": {
+      "tt0245429": "Spirited Away"
+    },
+    "reason": "The family takes a wrong turn while moving and explores an apparently abandoned park.",
+    "rewrites": [
+      "a family gets lost moving and discovers an empty amusement park",
+      "a relocation detour leads parents and child to a deserted theme park"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a writer looking for a lonely winter job at a hotel",
+    "time_limit": 150,
+    "references": {
+      "tt0081505": "The Shining"
+    },
+    "reason": "Jack wants a winter caretaker job for the solitude to write.",
+    "rewrites": [
+      "an author seeks isolated hotel work in winter",
+      "a writer wants a quiet winter working in a hotel"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "two people with opposite personalities fall for each other on a train",
+    "time_limit": 115,
+    "references": {
+      "tt0338013": "Eternal Sunshine of the Spotless Mind"
+    },
+    "reason": "Joel and Clementine meet on a train and are drawn to their differences.",
+    "rewrites": [
+      "opposites attract during a rail journey",
+      "romance between very different train passengers"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a young boy and his little sister orphaned in wartime Japan",
+    "time_limit": 95,
+    "references": {
+      "tt0095327": "Grave of the Fireflies"
+    },
+    "reason": "The excerpt describes orphaned siblings in Japan during WWII.",
+    "rewrites": [
+      "a brother and younger sister lose their parents during war in Japan",
+      "Japanese wartime orphans, a boy and his little sister"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "I want people trapped in a skyscraper lift by a bomber",
+    "time_limit": 120,
+    "references": {
+      "tt0111257": "Speed"
+    },
+    "reason": "A bomber traps people in a high-rise elevator.",
+    "rewrites": [
+      "a bomber takes people hostage inside a high-rise elevator",
+      "explosives trap passengers in a skyscraper lift"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a phone call from a boyfriend who left a criminal's money on a train",
+    "time_limit": 90,
+    "references": {
+      "tt0130827": "Run Lola Run"
+    },
+    "reason": "Manni calls Lola after losing his boss's cash on a train.",
+    "rewrites": [
+      "a boyfriend calls after forgetting mob money on the railway",
+      "a frantic call about a boyfriend losing crime money on a train"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "complex",
+    "query": "a train engineer wants to enlist during the American Civil War",
+    "time_limit": 80,
+    "references": {
+      "tt0017925": "The General"
+    },
+    "reason": "Johnnie is a locomotive engineer who tries to sign up.",
+    "rewrites": [
+      "a railway worker tries to join the army during the US Civil War",
+      "a locomotive engineer volunteers for Civil War service"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "animation movie with an old man playing chess alone",
+    "time_limit": 6,
+    "references": {
+      "tt0131409": "Geri's Game"
+    },
+    "reason": "Geri plays against himself in an empty park.",
+    "rewrites": [
+      "an elderly man plays chess with himself",
+      "a solitary senior plays both sides of a chess game"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "comedy movie with a magician pulling a rabbit out of a hat",
+    "time_limit": 6,
+    "references": {
+      "tt1245104": "Presto"
+    },
+    "reason": "A stage magician uses a rabbit for his hat trick.",
+    "rewrites": [
+      "a magician's rabbit and top hat trick",
+      "a stage illusionist produces a bunny from a hat"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "horror movie with a stranger wearing bandages and dark goggles",
+    "time_limit": 72,
+    "references": {
+      "tt0024184": "The Invisible Man"
+    },
+    "reason": "A bandaged guest hides his eyes behind goggles.",
+    "rewrites": [
+      "a mysterious visitor in goggles and bandages",
+      "a stranger conceals his face with wrappings and tinted goggles"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "western movie with a marshal giving up his badge after getting married",
+    "time_limit": 86,
+    "references": {
+      "tt0044706": "High Noon"
+    },
+    "reason": "Will Kane marries and turns in his badge.",
+    "rewrites": [
+      "a lawman retires after his wedding",
+      "a newlywed marshal hands in his badge"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "documentary movie with competitive arcade gaming",
+    "time_limit": 80,
+    "references": {
+      "tt0923752": "The King of Kong: A Fistful of Quarters"
+    },
+    "reason": "Twin Galaxies tracks high scores on arcade games.",
+    "rewrites": [
+      "players compete for high scores in arcades",
+      "competitive video game records on arcade machines"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "science fiction movie with astronomers planning to visit the moon",
+    "time_limit": 9,
+    "references": {
+      "tt0000417": "A Trip to the Moon"
+    },
+    "reason": "Six astronomers agree to a lunar trip.",
+    "rewrites": [
+      "astronomers organize a lunar expedition",
+      "scientists studying the stars plan a moon voyage"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "genre_runtime",
+    "query": "musical movie with a circus elephant getting a baby",
+    "time_limit": 65,
+    "references": {
+      "tt0033563": "Dumbo"
+    },
+    "reason": "A stork delivers a baby to a circus elephant.",
+    "rewrites": [
+      "a circus elephant becomes a mother",
+      "a newborn elephant joins a circus family"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "documentary movie with a deep dive into chess tournaments",
+    "time_limit": 80,
+    "references": {},
+    "reason": "The four eligible excerpts cover tomatoes, war, arcade records and Inuit life.",
+    "rewrites": [
+      "competitive chess events",
+      "the world of tournament chess"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "western movie with a stagecoach chase through a canyon",
+    "time_limit": 84,
+    "references": {},
+    "reason": "The eligible excerpts describe arrival at a saloon town or a desert train stop.",
+    "rewrites": [
+      "a stagecoach pursued in a canyon",
+      "a canyon pursuit involving a horse-drawn coach"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "horror movie with a haunted hotel in winter",
+    "time_limit": 70,
+    "references": {},
+    "reason": "The two eligible excerpts concern a storyteller and a scientist assembling a body.",
+    "rewrites": [
+      "a hotel haunted during winter",
+      "winter ghost story in a hotel"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "animation movie with a mermaid exploring a sunken ship",
+    "time_limit": 6,
+    "references": {},
+    "reason": "None of the seven eligible animation excerpts describes a mermaid exploring a wreck.",
+    "rewrites": [
+      "a mermaid visits a shipwreck",
+      "underwater wreck exploration by a mermaid"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "comedy movie with a disastrous wedding toast",
+    "time_limit": 6,
+    "references": {},
+    "reason": "The eligible shorts contain no wedding speeches.",
+    "rewrites": [
+      "a wedding speech goes horribly wrong",
+      "a failed toast at a marriage celebration"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "science fiction movie with a submarine crew investigating the ocean floor",
+    "time_limit": 30,
+    "references": {},
+    "reason": "The available excerpts concern an alien planet, abduction, lunar travel or ruined Paris.",
+    "rewrites": [
+      "submariners explore the seabed",
+      "a submarine expedition to the bottom of the sea"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "mystery movie with a missing violin at a concert",
+    "time_limit": 75,
+    "references": {},
+    "reason": "The eligible excerpts follow a pianist and a poor woodcutter, with no missing violin.",
+    "rewrites": [
+      "a violin disappears during a concert",
+      "a missing string instrument at a live performance"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "musical movie with rival jazz bands in New Orleans",
+    "time_limit": 70,
+    "references": {},
+    "reason": "The eligible excerpts concern Santa, circus animals and a wealthy woman, with no jazz rivalry.",
+    "rewrites": [
+      "competing New Orleans jazz groups",
+      "a battle of jazz bands in New Orleans"
+    ]
+  },
+  {
+    "split": "test",
+    "category": "no_match",
+    "query": "thriller movie with a journalist uncovering election fraud",
+    "time_limit": 71,
+    "references": {},
+    "reason": "The eligible excerpts mention a bird, a storyteller and a pianist, with no election investigation.",
+    "rewrites": [
+      "a reporter exposes vote rigging",
+      "a journalist investigates a rigged election"
+    ]
+  }
+]

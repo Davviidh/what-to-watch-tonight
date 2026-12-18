@@ -1,0 +1,161 @@
+split,query,reference titles,method,rank in 2000,rank in 4000
+dev,a whodunit involving a midwife and a Russian-language diary,Eastern Promises,TF-IDF,rank 1,rank 1
+dev,a story about a runaway ostrich,The Song of Sparrows,TF-IDF,rank 1,rank 1
+dev,horror movie with an Antarctic research station,The Thing,TF-IDF,rank 1,rank 1
+dev,a man finds work but needs a bike before he can start,Bicycle Thieves,TF-IDF,rank 8,outside top 10
+dev,science fiction movie with thieves stealing secrets while someone sleeps,Inception,TF-IDF,outside top 10,outside top 10
+dev,someone's ordinary life is secretly entertainment for millions,The Truman Show,TF-IDF,outside top 10,outside top 10
+dev,thriller movie with someone listening in on other people's lives,The Conversation / The Lives of Others,TF-IDF,outside top 10,outside top 10
+dev,an animated story about a machine from space that can't remember its past,The Iron Giant,TF-IDF,outside top 10,outside top 10
+dev,a mix-up lands an advertising executive in the hands of kidnappers,North by Northwest,TF-IDF,rank 4,rank 3
+dev,a bedtime adventure told to a kid who's ill,The Princess Bride,TF-IDF,outside top 10,outside top 10
+dev,a man who takes pictures for a living gets hurt and is stuck indoors,Rear Window,TF-IDF,outside top 10,outside top 10
+test,a prison story about a banker named Andy Dufresne,The Shawshank Redemption,TF-IDF,rank 1,rank 1
+test,a film about American soldiers landing on Omaha Beach,Saving Private Ryan,TF-IDF,rank 1,rank 1
+test,something about a computer programmer who is secretly a hacker,The Matrix,TF-IDF,rank 1,rank 1
+test,a story set in a Casablanca nightclub,Casablanca,TF-IDF,rank 1,rank 1
+test,a film about a factory worker on an assembly line,Modern Times,TF-IDF,rank 1,rank 1
+test,a story about a magician making a bird vanish,The Prestige,TF-IDF,rank 1,rank 1
+test,a film about a cowboy doll named Woody,Toy Story,TF-IDF,rank 1,rank 1
+test,a heist involving an armored car and bearer bonds,Heat,TF-IDF,rank 1,rank 1
+test,someone tells strangers about his past while waiting for public transport,Forrest Gump,TF-IDF,rank 3,outside top 10
+test,a brilliant young guy who earns a living cleaning a university,Good Will Hunting,TF-IDF,outside top 10,outside top 10
+test,a kid's playthings feel forgotten once their owner heads off to university,Toy Story 3,TF-IDF,rank 2,rank 7
+test,someone wakes up after floating through space for decades,Aliens,TF-IDF,outside top 10,outside top 10
+test,a guy desperate for some shut-eye whose doctor won't prescribe anything,Fight Club,TF-IDF,outside top 10,outside top 10
+test,an unlikely bond across a huge gap in wealth,Intouchables,TF-IDF,rank 2,outside top 10
+test,a crime boss dealing with favors on his daughter's wedding day,The Godfather,TF-IDF,rank 1,rank 2
+test,a family moving house takes the wrong turn and finds a deserted theme park,Spirited Away,TF-IDF,rank 1,rank 2
+test,a writer looking for a lonely winter job at a hotel,The Shining,TF-IDF,rank 2,rank 1
+test,two people with opposite personalities fall for each other on a train,Eternal Sunshine of the Spotless Mind,TF-IDF,rank 1,rank 1
+test,a young boy and his little sister orphaned in wartime Japan,Grave of the Fireflies,TF-IDF,rank 1,rank 1
+test,I want people trapped in a skyscraper lift by a bomber,Speed,TF-IDF,rank 5,outside top 10
+test,a phone call from a boyfriend who left a criminal's money on a train,Run Lola Run,TF-IDF,rank 1,rank 1
+test,a train engineer wants to enlist during the American Civil War,The General,TF-IDF,rank 1,rank 1
+test,animation movie with an old man playing chess alone,Geri's Game,TF-IDF,rank 1,rank 1
+test,comedy movie with a magician pulling a rabbit out of a hat,Presto,TF-IDF,rank 1,rank 1
+test,horror movie with a stranger wearing bandages and dark goggles,The Invisible Man,TF-IDF,rank 1,rank 1
+test,western movie with a marshal giving up his badge after getting married,High Noon,TF-IDF,rank 1,rank 1
+test,documentary movie with competitive arcade gaming,The King of Kong: A Fistful of Quarters,TF-IDF,rank 1,rank 1
+test,science fiction movie with astronomers planning to visit the moon,A Trip to the Moon,TF-IDF,rank 1,rank 1
+test,musical movie with a circus elephant getting a baby,Dumbo,TF-IDF,rank 1,rank 1
+dev,a whodunit involving a midwife and a Russian-language diary,Eastern Promises,Semantic,rank 1,rank 1
+dev,a story about a runaway ostrich,The Song of Sparrows,Semantic,rank 1,rank 1
+dev,horror movie with an Antarctic research station,The Thing,Semantic,rank 1,rank 1
+dev,a man finds work but needs a bike before he can start,Bicycle Thieves,Semantic,rank 1,rank 1
+dev,science fiction movie with thieves stealing secrets while someone sleeps,Inception,Semantic,rank 2,rank 4
+dev,someone's ordinary life is secretly entertainment for millions,The Truman Show,Semantic,rank 4,outside top 10
+dev,thriller movie with someone listening in on other people's lives,The Conversation / The Lives of Others,Semantic,outside top 10,outside top 10
+dev,an animated story about a machine from space that can't remember its past,The Iron Giant,Semantic,rank 1,rank 2
+dev,a mix-up lands an advertising executive in the hands of kidnappers,North by Northwest,Semantic,rank 1,rank 3
+dev,a bedtime adventure told to a kid who's ill,The Princess Bride,Semantic,rank 2,rank 4
+dev,a man who takes pictures for a living gets hurt and is stuck indoors,Rear Window,Semantic,rank 1,rank 4
+test,a prison story about a banker named Andy Dufresne,The Shawshank Redemption,Semantic,rank 1,rank 1
+test,a film about American soldiers landing on Omaha Beach,Saving Private Ryan,Semantic,rank 1,rank 1
+test,something about a computer programmer who is secretly a hacker,The Matrix,Semantic,rank 1,rank 1
+test,a story set in a Casablanca nightclub,Casablanca,Semantic,rank 1,rank 1
+test,a film about a factory worker on an assembly line,Modern Times,Semantic,rank 1,rank 1
+test,a story about a magician making a bird vanish,The Prestige,Semantic,rank 1,rank 1
+test,a film about a cowboy doll named Woody,Toy Story,Semantic,rank 1,rank 1
+test,a heist involving an armored car and bearer bonds,Heat,Semantic,rank 1,rank 1
+test,someone tells strangers about his past while waiting for public transport,Forrest Gump,Semantic,outside top 10,outside top 10
+test,a brilliant young guy who earns a living cleaning a university,Good Will Hunting,Semantic,outside top 10,outside top 10
+test,a kid's playthings feel forgotten once their owner heads off to university,Toy Story 3,Semantic,rank 2,outside top 10
+test,someone wakes up after floating through space for decades,Aliens,Semantic,rank 7,outside top 10
+test,a guy desperate for some shut-eye whose doctor won't prescribe anything,Fight Club,Semantic,rank 1,rank 3
+test,an unlikely bond across a huge gap in wealth,Intouchables,Semantic,outside top 10,outside top 10
+test,a crime boss dealing with favors on his daughter's wedding day,The Godfather,Semantic,rank 10,outside top 10
+test,a family moving house takes the wrong turn and finds a deserted theme park,Spirited Away,Semantic,rank 1,rank 5
+test,a writer looking for a lonely winter job at a hotel,The Shining,Semantic,rank 1,rank 1
+test,two people with opposite personalities fall for each other on a train,Eternal Sunshine of the Spotless Mind,Semantic,rank 2,rank 5
+test,a young boy and his little sister orphaned in wartime Japan,Grave of the Fireflies,Semantic,rank 4,rank 4
+test,I want people trapped in a skyscraper lift by a bomber,Speed,Semantic,rank 1,rank 1
+test,a phone call from a boyfriend who left a criminal's money on a train,Run Lola Run,Semantic,rank 1,rank 1
+test,a train engineer wants to enlist during the American Civil War,The General,Semantic,rank 1,rank 1
+test,animation movie with an old man playing chess alone,Geri's Game,Semantic,rank 1,rank 1
+test,comedy movie with a magician pulling a rabbit out of a hat,Presto,Semantic,rank 1,rank 1
+test,horror movie with a stranger wearing bandages and dark goggles,The Invisible Man,Semantic,rank 1,rank 1
+test,western movie with a marshal giving up his badge after getting married,High Noon,Semantic,rank 1,rank 1
+test,documentary movie with competitive arcade gaming,The King of Kong: A Fistful of Quarters,Semantic,rank 1,rank 1
+test,science fiction movie with astronomers planning to visit the moon,A Trip to the Moon,Semantic,rank 1,rank 1
+test,musical movie with a circus elephant getting a baby,Dumbo,Semantic,rank 1,rank 1
+dev,a whodunit involving a midwife and a Russian-language diary,Eastern Promises,Hybrid RRF,rank 1,rank 1
+dev,a story about a runaway ostrich,The Song of Sparrows,Hybrid RRF,rank 1,rank 1
+dev,horror movie with an Antarctic research station,The Thing,Hybrid RRF,rank 1,rank 1
+dev,a man finds work but needs a bike before he can start,Bicycle Thieves,Hybrid RRF,rank 2,rank 2
+dev,science fiction movie with thieves stealing secrets while someone sleeps,Inception,Hybrid RRF,rank 3,rank 7
+dev,someone's ordinary life is secretly entertainment for millions,The Truman Show,Hybrid RRF,rank 3,outside top 10
+dev,thriller movie with someone listening in on other people's lives,The Conversation / The Lives of Others,Hybrid RRF,outside top 10,outside top 10
+dev,an animated story about a machine from space that can't remember its past,The Iron Giant,Hybrid RRF,rank 9,rank 9
+dev,a mix-up lands an advertising executive in the hands of kidnappers,North by Northwest,Hybrid RRF,rank 1,rank 1
+dev,a bedtime adventure told to a kid who's ill,The Princess Bride,Hybrid RRF,rank 5,rank 8
+dev,a man who takes pictures for a living gets hurt and is stuck indoors,Rear Window,Hybrid RRF,rank 4,rank 9
+test,a prison story about a banker named Andy Dufresne,The Shawshank Redemption,Hybrid RRF,rank 1,rank 1
+test,a film about American soldiers landing on Omaha Beach,Saving Private Ryan,Hybrid RRF,rank 1,rank 1
+test,something about a computer programmer who is secretly a hacker,The Matrix,Hybrid RRF,rank 1,rank 1
+test,a story set in a Casablanca nightclub,Casablanca,Hybrid RRF,rank 1,rank 1
+test,a film about a factory worker on an assembly line,Modern Times,Hybrid RRF,rank 1,rank 1
+test,a story about a magician making a bird vanish,The Prestige,Hybrid RRF,rank 1,rank 1
+test,a film about a cowboy doll named Woody,Toy Story,Hybrid RRF,rank 1,rank 1
+test,a heist involving an armored car and bearer bonds,Heat,Hybrid RRF,rank 1,rank 1
+test,someone tells strangers about his past while waiting for public transport,Forrest Gump,Hybrid RRF,rank 4,outside top 10
+test,a brilliant young guy who earns a living cleaning a university,Good Will Hunting,Hybrid RRF,outside top 10,outside top 10
+test,a kid's playthings feel forgotten once their owner heads off to university,Toy Story 3,Hybrid RRF,rank 1,rank 2
+test,someone wakes up after floating through space for decades,Aliens,Hybrid RRF,rank 5,outside top 10
+test,a guy desperate for some shut-eye whose doctor won't prescribe anything,Fight Club,Hybrid RRF,rank 1,rank 6
+test,an unlikely bond across a huge gap in wealth,Intouchables,Hybrid RRF,rank 6,outside top 10
+test,a crime boss dealing with favors on his daughter's wedding day,The Godfather,Hybrid RRF,rank 2,rank 4
+test,a family moving house takes the wrong turn and finds a deserted theme park,Spirited Away,Hybrid RRF,rank 1,rank 2
+test,a writer looking for a lonely winter job at a hotel,The Shining,Hybrid RRF,rank 1,rank 1
+test,two people with opposite personalities fall for each other on a train,Eternal Sunshine of the Spotless Mind,Hybrid RRF,rank 1,rank 1
+test,a young boy and his little sister orphaned in wartime Japan,Grave of the Fireflies,Hybrid RRF,rank 1,rank 1
+test,I want people trapped in a skyscraper lift by a bomber,Speed,Hybrid RRF,rank 2,rank 3
+test,a phone call from a boyfriend who left a criminal's money on a train,Run Lola Run,Hybrid RRF,rank 1,rank 1
+test,a train engineer wants to enlist during the American Civil War,The General,Hybrid RRF,rank 1,rank 1
+test,animation movie with an old man playing chess alone,Geri's Game,Hybrid RRF,rank 1,rank 1
+test,comedy movie with a magician pulling a rabbit out of a hat,Presto,Hybrid RRF,rank 1,rank 1
+test,horror movie with a stranger wearing bandages and dark goggles,The Invisible Man,Hybrid RRF,rank 1,rank 1
+test,western movie with a marshal giving up his badge after getting married,High Noon,Hybrid RRF,rank 1,rank 1
+test,documentary movie with competitive arcade gaming,The King of Kong: A Fistful of Quarters,Hybrid RRF,rank 1,rank 1
+test,science fiction movie with astronomers planning to visit the moon,A Trip to the Moon,Hybrid RRF,rank 1,rank 1
+test,musical movie with a circus elephant getting a baby,Dumbo,Hybrid RRF,rank 1,rank 1
+dev,a whodunit involving a midwife and a Russian-language diary,Eastern Promises,Multi-query RRF,rank 1,rank 1
+dev,a story about a runaway ostrich,The Song of Sparrows,Multi-query RRF,rank 1,rank 1
+dev,horror movie with an Antarctic research station,The Thing,Multi-query RRF,rank 1,rank 1
+dev,a man finds work but needs a bike before he can start,Bicycle Thieves,Multi-query RRF,rank 1,rank 1
+dev,science fiction movie with thieves stealing secrets while someone sleeps,Inception,Multi-query RRF,rank 1,rank 1
+dev,someone's ordinary life is secretly entertainment for millions,The Truman Show,Multi-query RRF,rank 1,rank 2
+dev,thriller movie with someone listening in on other people's lives,The Conversation / The Lives of Others,Multi-query RRF,rank 5,outside top 10
+dev,an animated story about a machine from space that can't remember its past,The Iron Giant,Multi-query RRF,rank 1,rank 1
+dev,a mix-up lands an advertising executive in the hands of kidnappers,North by Northwest,Multi-query RRF,rank 1,rank 1
+dev,a bedtime adventure told to a kid who's ill,The Princess Bride,Multi-query RRF,rank 2,rank 3
+dev,a man who takes pictures for a living gets hurt and is stuck indoors,Rear Window,Multi-query RRF,rank 1,rank 2
+test,a prison story about a banker named Andy Dufresne,The Shawshank Redemption,Multi-query RRF,rank 1,rank 1
+test,a film about American soldiers landing on Omaha Beach,Saving Private Ryan,Multi-query RRF,rank 1,rank 1
+test,something about a computer programmer who is secretly a hacker,The Matrix,Multi-query RRF,rank 1,rank 2
+test,a story set in a Casablanca nightclub,Casablanca,Multi-query RRF,rank 1,rank 1
+test,a film about a factory worker on an assembly line,Modern Times,Multi-query RRF,rank 1,rank 1
+test,a story about a magician making a bird vanish,The Prestige,Multi-query RRF,rank 1,rank 1
+test,a film about a cowboy doll named Woody,Toy Story,Multi-query RRF,rank 1,rank 1
+test,a heist involving an armored car and bearer bonds,Heat,Multi-query RRF,rank 1,rank 1
+test,someone tells strangers about his past while waiting for public transport,Forrest Gump,Multi-query RRF,outside top 10,outside top 10
+test,a brilliant young guy who earns a living cleaning a university,Good Will Hunting,Multi-query RRF,rank 3,outside top 10
+test,a kid's playthings feel forgotten once their owner heads off to university,Toy Story 3,Multi-query RRF,rank 1,rank 2
+test,someone wakes up after floating through space for decades,Aliens,Multi-query RRF,rank 3,rank 7
+test,a guy desperate for some shut-eye whose doctor won't prescribe anything,Fight Club,Multi-query RRF,rank 1,rank 1
+test,an unlikely bond across a huge gap in wealth,Intouchables,Multi-query RRF,rank 6,outside top 10
+test,a crime boss dealing with favors on his daughter's wedding day,The Godfather,Multi-query RRF,rank 4,outside top 10
+test,a family moving house takes the wrong turn and finds a deserted theme park,Spirited Away,Multi-query RRF,rank 1,rank 2
+test,a writer looking for a lonely winter job at a hotel,The Shining,Multi-query RRF,rank 1,rank 1
+test,two people with opposite personalities fall for each other on a train,Eternal Sunshine of the Spotless Mind,Multi-query RRF,rank 1,rank 2
+test,a young boy and his little sister orphaned in wartime Japan,Grave of the Fireflies,Multi-query RRF,rank 4,rank 4
+test,I want people trapped in a skyscraper lift by a bomber,Speed,Multi-query RRF,rank 1,rank 1
+test,a phone call from a boyfriend who left a criminal's money on a train,Run Lola Run,Multi-query RRF,rank 1,rank 1
+test,a train engineer wants to enlist during the American Civil War,The General,Multi-query RRF,rank 1,rank 1
+test,animation movie with an old man playing chess alone,Geri's Game,Multi-query RRF,rank 1,rank 1
+test,comedy movie with a magician pulling a rabbit out of a hat,Presto,Multi-query RRF,rank 1,rank 1
+test,horror movie with a stranger wearing bandages and dark goggles,The Invisible Man,Multi-query RRF,rank 1,rank 1
+test,western movie with a marshal giving up his badge after getting married,High Noon,Multi-query RRF,rank 1,rank 1
+test,documentary movie with competitive arcade gaming,The King of Kong: A Fistful of Quarters,Multi-query RRF,rank 1,rank 1
+test,science fiction movie with astronomers planning to visit the moon,A Trip to the Moon,Multi-query RRF,rank 1,rank 1
+test,musical movie with a circus elephant getting a baby,Dumbo,Multi-query RRF,rank 1,rank 1
