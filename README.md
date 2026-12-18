@@ -10,12 +10,12 @@ Use Python 3.11 from the project root. The first search downloads the MiniLM mod
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 semantic_search.py --local
+python3 main.py --local
 ```
 
-For model-assisted recommendations, set `OPENROUTER_API_KEY` in your terminal and run `python3 semantic_search.py`. Story selection sends the query and candidate details to Groq through OpenRouter and may incur charges. Type `q` to quit.
+For model-assisted recommendations, set `OPENROUTER_API_KEY` in your terminal and run `python3 main.py`. Story selection sends the query and candidate details to Groq through OpenRouter and may incur charges. Type `q` to quit.
 
-The app loads the largest available catalogue by default. [Build the 2,000- and 4,000-film catalogues](docs/CATALOGUE.md) to reproduce the experiments.
+The app loads the largest available catalogue by default. [Build the 2,000- and 4,000-film catalogues](#build-the-catalogues) to reproduce the experiments.
 
 ## How a story search works
 
@@ -35,19 +35,55 @@ The benchmark has 12 development queries and 38 held-out queries. The table comb
 | 2,000 films | 38/40 | 38/40 | 10/10 |
 | 4,000 films | 34/40 | 34/40 | 10/10 |
 
-These are recorded runs after retrying errors. The original labels only cover the smaller catalogue, so other relevant recommendations can count as misses. [Compare rankings for each query](docs/catalogue_comparison.csv).
+These are recorded runs after retrying errors. The original labels only cover the smaller catalogue, so other relevant recommendations can count as misses. [Compare rankings for each query](data/catalogue_comparison.csv).
 
 ```sh
 python3 -m unittest discover
-python3 semantic_search.py --test
+python3 main.py --test
 # Requires the expanded catalogue
-python3 evaluate_retrieval.py --catalogue expanded --split all
+python3 evaluation.py retrieval --catalogue expanded --split all
 ```
+
+Use `python3 evaluation.py rag --catalogue expanded --split all --live --resume` to evaluate Groq selections. This makes billable requests and saves progress in `results/`. Omit `--live` for local Hybrid retrieval only. Both modes default to the CMU catalogue. Add `--live` to the retrieval comparison only if you want paid rewrites instead of the fixed phrases.
 
 ## Project guide
 
-- `semantic_search.py`, `ranking.py` and `embedding_cache.py` implement search, fusion and caching.
-- `data/` contains the sample and evaluation queries. `scripts/` builds the larger catalogues.
-- `evaluate_retrieval.py` compares four search methods. `evaluate_rag.py` also supports live selection.
-- `experiments/` preserves the original TF-IDF demo and provider timing experiment. Run them with `python3 -m experiments.tfidf_demo` or `python3 -m experiments.compare_openrouter`. The timing experiment requires the CMU catalogue and makes live requests.
-- `tests/` contains offline unit tests. Raw data, generated catalogues, embeddings and run checkpoints stay local.
+| File | Purpose |
+|---|---|
+| `main.py` | Interactive search, OpenRouter calls and recommendations |
+| `retrieval.py` | Catalogue loading, embedding cache, keyword and semantic ranking |
+| `evaluation.py` | Compare four search methods or score final recommendations |
+| `prepare_data.py` | Build the two larger catalogues |
+
+The app and evaluator reuse plot embeddings in `.embedding_cache/`. Changes to the plots, their order or the model revision trigger a rebuild. Set `FILM_CATALOGUE=films.json` to use the small sample even when the larger files are present.
+
+## Build the catalogues
+
+Run commands from the project root. The sample in `data/films.json` works on its own.
+For the full evaluation, place the following source files under `data/raw/`.
+
+- [CMU Movie Summary Corpus](https://www.cs.cmu.edu/~ark/personas/) supplies
+  `MovieSummaries/movie.metadata.tsv` and `MovieSummaries/plot_summaries.txt`.
+- [IMDb non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/)
+  supply `IMDb/title.basics.tsv.gz` and `IMDb/title.ratings.tsv.gz`. Keep these compressed.
+
+Build `data/films_cmu.json` first. To add another 2,000 films, pass the downloaded
+[TMDB movie dataset ZIP](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies)
+to the second command. These commands replace their respective local catalogues.
+
+```sh
+python3 prepare_data.py cmu
+python3 prepare_data.py expanded /path/to/download.zip
+```
+
+The importer preserves the original films, then joins new TMDB summaries to IMDb
+records by ID. IMDb supplies the title, year, runtime, rating and vote count.
+TMDB supplies genres with an IMDb fallback. Some summaries are early descriptions
+and coverage varies by release year. Source snapshots change, so future imports
+can give different results.
+
+New films need at least 10,000 votes, a rating of 6 or higher, a 60–360 minute
+runtime, genres and a summary. Within each year from 2013 onward the first
+100 eligible films get priority. Remaining slots go to the strongest candidates
+from any year. Both steps rank by IMDb rating plus log10(vote count).
+This is a catalogue selection heuristic, separate from search ranking.

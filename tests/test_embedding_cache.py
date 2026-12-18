@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from embedding_cache import plot_vectors
+from retrieval import plot_vectors
 
 
 class EmbeddingCacheTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class EmbeddingCacheTests(unittest.TestCase):
         self.load()
         self.plots[0] = "different plot"
         self.load()
-        with patch("embedding_cache.REVISION", "updated"):
+        with patch("retrieval.REVISION", "updated"):
             self.load()
         self.assertEqual(self.model.encode.call_count, 4)
 
@@ -42,5 +42,5 @@ class EmbeddingCacheTests(unittest.TestCase):
         self.assertEqual(self.model.encode.call_count, 2)
 
     def test_read_only_storage_still_returns_vectors(self):
-        with patch("embedding_cache.NamedTemporaryFile", side_effect=PermissionError):
+        with patch("retrieval.NamedTemporaryFile", side_effect=PermissionError):
             np.testing.assert_array_equal(self.load(), self.model.encode.return_value)

@@ -5,8 +5,8 @@ from unittest.mock import patch
 import httpx
 from openai import APITimeoutError
 
-import evaluate_rag
-import semantic_search
+import evaluation as evaluate_rag
+import main
 
 
 class EvaluationTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class EvaluationTests(unittest.TestCase):
 
     def outcome(self, reply):
         with patch.object(evaluate_rag, "retrieve", return_value=self.matches), \
-                patch.object(semantic_search, "ask_groq", return_value=reply):
+                patch.object(main, "ask_groq", return_value=reply):
             return evaluate_rag.evaluate(self.case, "hybrid", True)["outcome"]
 
     def test_stages(self):
@@ -42,5 +42,5 @@ class EvaluationTests(unittest.TestCase):
         self.case["references"] = {}
         timeout = APITimeoutError(request=httpx.Request("POST", "https://example.org"))
         with patch.object(evaluate_rag, "retrieve", return_value=self.matches), \
-                patch.object(semantic_search, "ask_groq", side_effect=timeout):
+                patch.object(main, "ask_groq", side_effect=timeout):
             self.assertEqual(evaluate_rag.evaluate(self.case, "multi", True)["outcome"], "error")

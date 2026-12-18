@@ -3,7 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-import semantic_search as app
+import main as app
+import retrieval
 
 
 class SearchMethodTests(unittest.TestCase):
@@ -11,9 +12,9 @@ class SearchMethodTests(unittest.TestCase):
         self.query = "a mystery aboard a train"
         self.enterContext(patch.dict(os.environ, OPENROUTER_API_KEY="test"))
         self.enterContext(patch("builtins.print"))
-        self.enterContext(patch.object(app, "story_index", return_value=(None, None)))
-        self.hybrid = self.enterContext(patch.object(app, "rank_hybrid", return_value=[(0.03, 0)]))
-        self.semantic = self.enterContext(patch.object(app, "rank_stories", return_value=[(0.03, 0)]))
+        self.enterContext(patch.object(retrieval, "story_index", return_value=(None, None)))
+        self.hybrid = self.enterContext(patch.object(retrieval, "rank_hybrid", return_value=[(0.03, 0)]))
+        self.semantic = self.enterContext(patch.object(retrieval, "rank_stories", return_value=[(0.03, 0)]))
         self.groq = self.enterContext(patch.object(app, "ask_groq", return_value="[1]"))
 
     def test_default_only_calls_groq_for_selection(self):
