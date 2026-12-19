@@ -53,9 +53,10 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(setup.ensure_catalogue(), "films_expanded.json")
             self.assertEqual(self.stream.call_count, 4)
 
-    def test_offline_falls_back(self):
+    def test_offline_stops_setup(self):
         self.stream.side_effect = httpx.ConnectError("offline")
-        self.assertIsNone(setup.ensure_catalogue())
+        with self.assertRaisesRegex(SystemExit, "CMU"):
+            setup.ensure_catalogue()
         self.assertFalse(setup.output_path.exists())
 
     def test_bad_zip_does_not_poison_retry(self):
@@ -66,5 +67,6 @@ class SetupTests(unittest.TestCase):
             file.write_bytes(b"cached")
         self.stream.side_effect = lambda method, url, **kw: nullcontext(httpx.Response(
             200, request=httpx.Request(method, url), stream=httpx.ByteStream(b"login page")))
-        self.assertEqual(setup.ensure_catalogue(), "films_cmu.json")
+        with self.assertRaisesRegex(SystemExit, "TMDB"):
+            setup.ensure_catalogue()
         self.assertFalse((self.root / "raw/tmdb.zip").exists())

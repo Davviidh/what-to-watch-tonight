@@ -113,13 +113,15 @@ def ensure_catalogue():
     except (httpx.HTTPError, OSError, EOFError, tarfile.TarError, BadZipFile,
             csv.Error, ValueError, KeyError, zlib.error) as error:
         detail = f"HTTP {error.response.status_code}" if isinstance(error, httpx.HTTPStatusError) else type(error).__name__
-        print(f"Setup stopped at {stage} ({detail}). Retrying on the next launch.")
         if stage == "TMDB via Kaggle":
             print("You can also place the Kaggle ZIP at data/raw/tmdb.zip.")
-        return output_path.name if output_path.is_file() else None
+        raise SystemExit(
+            f"Rated catalogue setup failed at {stage} ({detail}). "
+            "Run python3 main.py again to retry. Completed downloads are saved."
+        ) from None
 
 
-def load_metadata(path, *, public=False):
+def load_metadata(path):
     """Look up each film's title and runtime by its Wikipedia ID."""
     metadata = {}
     
@@ -147,10 +149,6 @@ def load_metadata(path, *, public=False):
                     "genres": list(json.loads(row[8]).values()) if len(row) > 8 and row[8] else [],
                 }
 
-                if public:
-                    metadata[movie_id]["wikipedia_id"] = movie_id
-                    metadata[movie_id]["revenue"] = int(row[4]) if row[4].isdigit() else 0
-
     return metadata
 
 
@@ -175,26 +173,6 @@ def load_films(path, metadata):
             })
 
     return films
-
-
-def build_public():
-    """Export a shareable subset using only CMU fields, ordered by reported revenue."""
-    metadata = load_metadata(data_dir / "movie.metadata.tsv", public=True)
-    films = load_films(data_dir / "plot_summaries.txt", metadata)
-    selected = {}
-    for film in sorted(films, key=lambda f: -f["revenue"]):
-        if (film["year"].isdigit() and 1888 <= int(film["year"]) <= 2012
-                and film["genres"] and film["revenue"]
-                and 60 <= film["runtime_minutes"] <= 360 and len(film["plot"]) >= 60):
-            film.pop("revenue")
-            selected.setdefault((film["title"].casefold(), film["year"]), film)
-        if len(selected) == 4000:
-            break
-    if len(selected) != 4000:
-        raise ValueError(f"Only {len(selected)} eligible movies in this CMU snapshot.")
-    path = DATA_DIR / "films_public.json"
-    path.write_text(json.dumps(list(selected.values()), ensure_ascii=False, indent=2) + "\n",
-                    encoding="utf-8")
 
 
 def title_key(title, year):
@@ -355,16 +333,13 @@ def expand(archive):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("catalogue", choices=["public", "cmu", "expanded"])
+    parser.add_argument("catalogue", choices=["cmu", "expanded"])
     parser.add_argument("archive", nargs="?", type=Path, help="TMDB movies ZIP for expanded")
     args = parser.parse_args()
-    if args.catalogue in {"public", "cmu"}:
+    if args.catalogue == "cmu":
         if args.archive:
             parser.error("Only expanded uses the TMDB archive.")
-        if args.catalogue == "public":
-            build_public()
-        else:
-            build_cmu()
+        build_cmu()
     elif args.archive:
         expand(args.archive)
     else:

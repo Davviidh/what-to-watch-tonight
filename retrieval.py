@@ -1,7 +1,6 @@
 """Load catalogues, cache plot vectors and rank films."""
 import hashlib
 import json
-import os
 from functools import cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -60,11 +59,10 @@ def load_index(catalogue_path, plots):
 
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
-default_catalogue = next(name for name in ("films_expanded.json", "films_cmu.json", "films_public.json", "films.json")
-                         if (DATA_DIR / name).exists())
-catalogue_name = os.environ.get("FILM_CATALOGUE", default_catalogue)
-catalogue_path = DATA_DIR / catalogue_name
-films = json.loads(catalogue_path.read_text(encoding="utf-8"))
+catalogue_name = None
+catalogue_path = None
+films = []
+known_genres = set()
 
 @cache
 def story_index():
@@ -82,13 +80,6 @@ def use_catalogue(name):
     known_genres = {g.casefold() for film in films for g in film.get("genres", [])}
     story_index.cache_clear()
     keyword_index.cache_clear()
-
-
-known_genres = {
-    genre.casefold()
-    for film in films
-    for genre in film.get("genres", [])
-}
 
 
 def reciprocal_rank_fusion(rankings, k=60):

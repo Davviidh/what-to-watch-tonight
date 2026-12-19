@@ -215,7 +215,7 @@ def evaluate_rag(args, cases):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["retrieval", "rag"])
-    parser.add_argument("--catalogue", choices=["cmu", "expanded"], default="cmu")
+    parser.add_argument("--catalogue", choices=["cmu", "expanded"], default="expanded")
     parser.add_argument("--split", choices=["dev", "test", "all"])
     parser.add_argument("--live", action="store_true", help="Call Groq via OpenRouter.")
     parser.add_argument("--method", choices=["multi", "hybrid"], help="RAG only, defaults to hybrid.")

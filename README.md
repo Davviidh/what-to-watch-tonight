@@ -1,10 +1,10 @@
 # What Should I Watch Tonight?
 
-Search 4,000 films by describing a story and setting a runtime limit. The app automatically downloads the source data and prepares the rated catalogue on first launch.
+Search 4,000 films by describing a story and setting a runtime limit. Groq selects up to three recommendations from the retrieved films via OpenRouter.
 
 ## Run the project
 
-Use Python 3.11 on macOS or Linux. The first story search downloads MiniLM and caches the plot embeddings. Local mode needs no API key.
+Use Python 3.11 on macOS or Linux and get an [OpenRouter API key](https://openrouter.ai/keys). The app sends your request and shortlisted film details to OpenRouter for selection. API calls may incur charges.
 
 ```sh
 git clone https://github.com/Davviidh/what-to-watch-tonight.git
@@ -12,30 +12,20 @@ cd what-to-watch-tonight
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 main.py --local
-```
-
-**First run:** Allow several minutes and about 550 MiB of network traffic for CMU, IMDb and TMDB data, plus the MiniLM model. Both `python3 main.py` and `python3 main.py --local` do this automatically. The rated catalogue is for personal, non-commercial use. See the [source terms](#data-sources-and-manual-recovery) below.
-
-**Later runs:** Look for `Loaded 4,000 films from films_expanded.json.` The app reuses that file and skips dataset setup. If setup fails, it uses the completed 2,000-film catalogue or the [bundled 4,000-film catalogue](data/films_public.json) covering 1915–2012. The next launch retries missing stages.
-
-To skip dataset downloads, run `FILM_CATALOGUE=films_public.json python3 main.py --local`. Try “a cowboy toy feels threatened by a space ranger” with a 100-minute limit. Enter `q` to quit.
-
-### Get recommendations from Groq
-
-From the project root, activate the environment and enter your [OpenRouter API key](https://openrouter.ai/keys) when prompted. Skip the key command if you already set it in this terminal. Story recommendations send your request and candidate details to Groq through OpenRouter and may incur charges.
-
-```sh
-source .venv/bin/activate
-export OPENROUTER_API_KEY="$(python3 -c 'from getpass import getpass; print(getpass("OpenRouter API key: "))')"
 python3 main.py
 ```
 
-## Included data and attribution
+Paste your key at the hidden prompt. The app keeps it in memory for this session and skips the prompt if `OPENROUTER_API_KEY` is already set.
 
-The bundled file adapts the [CMU Movie Summary Corpus](https://www.cs.cmu.edu/~ark/personas/) by David Bamman, Brendan O’Connor and Noah A. Smith. It contains Wikipedia plot excerpts and metadata from the corpus. Each record's `wikipedia_id` identifies the source article at `https://en.wikipedia.org/?curid=ID`.
+**First run:** The app automatically downloads about 550 MiB of source data and builds the 4,000-film catalogue with IMDb ratings and vote counts. Allow several minutes. The first story search also downloads MiniLM and caches the plot embeddings.
 
-The adapted catalogue is distributed under [Creative Commons Attribution-ShareAlike 3.0 United States](https://creativecommons.org/licenses/by-sa/3.0/us/). The importer filters for feature-length entries with reported revenue, keeps the first two sentences, and selects 4,000 distinct title/year pairs in descending order of reported revenue. To reproduce it from the CMU files described below, run `python3 prepare_data.py public`.
+**Later runs:** Use the same command, `python3 main.py`. The app reuses `data/films_expanded.json`. If setup fails, rerun the command to retry using completed downloads.
+
+Try “a physicist developing an atomic bomb during World War II” with a 200-minute limit. Enter `q` to quit.
+
+## Data and attribution
+
+The rated catalogue is for personal, non-commercial use. It combines plot excerpts from the [CMU Movie Summary Corpus](https://www.cs.cmu.edu/~ark/personas/) by David Bamman, Brendan O’Connor and Noah A. Smith ([CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/)) with TMDB summaries and IMDb metadata. See [data sources and manual recovery](#data-sources-and-manual-recovery).
 
 ## How a story search works
 
@@ -44,11 +34,11 @@ The adapted catalogue is distributed under [Creative Commons Attribution-ShareAl
 3. Combine the two rankings with reciprocal rank fusion (RRF). Send up to ten candidates to the model.
 4. Validate the returned candidate numbers and show the corresponding catalogue excerpts. An empty selection means no suitable match.
 
-The experimental `--method multi` asks for alternate phrasings and combines semantic rankings. Genre-only requests use catalogue order, or IMDb ratings and vote counts when available.
+The experimental `--method multi` asks for alternate phrasings and combines semantic rankings. For genre-only requests, the app filters by genre and runtime, prioritizes IMDb scores when available, and sends up to ten candidates to Groq.
 
 ## Evaluation
 
-These results use the optional, locally built IMDb-rated catalogues, which differ from the bundled CMU subset. The benchmark has 12 development queries and 38 held-out queries. The table combines both groups. A hit means at least one labelled film appears in the stated number of results.
+The app uses the 4,000-film catalogue. The 2,000-film intermediate file is retained for benchmark comparisons. The benchmark has 12 development queries and 38 held-out queries. The table combines both groups. A hit means at least one labelled film appears in the stated number of results.
 
 | Catalogue | Hybrid retrieval Hit@10 | Final Hit@3 | Correct refusals |
 |---|---:|---:|---:|
@@ -64,7 +54,7 @@ python3 main.py --test
 python3 evaluation.py retrieval --catalogue expanded --split all
 ```
 
-Use `python3 evaluation.py rag --catalogue expanded --split all --live --resume` to evaluate Groq selections. This makes billable requests and saves progress in `results/`. Omit `--live` for local Hybrid retrieval only. Both modes default to the CMU catalogue. Add `--live` to the retrieval comparison only if you want paid rewrites instead of the fixed phrases.
+Use `python3 evaluation.py rag --catalogue expanded --split all --live --resume` to evaluate Groq selections. This makes billable requests and saves progress in `results/`. Omit `--live` for local Hybrid retrieval only. Both modes default to the expanded catalogue. Add `--live` to the retrieval comparison only if you want paid rewrites instead of the fixed phrases.
 
 ## Project guide
 
@@ -73,9 +63,9 @@ Use `python3 evaluation.py rag --catalogue expanded --split all --live --resume`
 | `main.py` | Interactive search, OpenRouter calls and recommendations |
 | `retrieval.py` | Catalogue loading, embedding cache, keyword and semantic ranking |
 | `evaluation.py` | Compare four search methods or score final recommendations |
-| `prepare_data.py` | Build the public or local rated catalogues |
+| `prepare_data.py` | Download and prepare the rated catalogue |
 
-The app and evaluator reuse plot embeddings in `.embedding_cache/`. Changes to the plots, their order or the model revision trigger a rebuild. Set `FILM_CATALOGUE=films.json` to use the small sample even when the larger files are present.
+The app and evaluator reuse plot embeddings in `.embedding_cache/`. Changes to the plots, their order or the model revision trigger a rebuild. Only `python3 main.py --test` uses the five-film fixture.
 
 ## Data sources and manual recovery
 

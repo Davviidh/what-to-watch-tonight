@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 from functools import cache
+from getpass import getpass
 
 from openai import APIError, APITimeoutError, OpenAI
 
@@ -132,9 +133,7 @@ def select_films(prompt, matches):
     return list(dict.fromkeys(picks))
 
 
-def recommend(query, time_limit, local=False, *, method="hybrid"):
-    if local and method == "multi":
-        raise ValueError("Multi-query rewriting requires OpenRouter.")
+def recommend(query, time_limit, *, method="hybrid"):
     phrase = query.strip(" .!?").casefold()
     genre = phrase if phrase in retrieval.known_genres else phrase.removesuffix(" movies").removesuffix(" movie")
     if genre in retrieval.known_genres:
@@ -148,32 +147,17 @@ def recommend(query, time_limit, local=False, *, method="hybrid"):
             return
         eligible.sort(key=lambda film: (film.get("imdb_rating") or 0, film.get("imdb_votes") or 0),
                       reverse=True)
-        if any(film.get("imdb_rating") is not None for film in eligible):
-            print("Genre matches, ranked by IMDb rating:")
-        else:
-            print("Genre matches in catalogue order:")
-        for rank, film in enumerate(eligible[:3], start=1):
-            print_film(rank, film)
-        return
-
-    if not local and not os.environ.get("OPENROUTER_API_KEY"):
-        print("Set OPENROUTER_API_KEY in this terminal to use Groq.")
-        return
-
-    matches = retrieve(query, time_limit, top_k=3 if local else 10, method=method)
+        matches = [(None, film) for film in eligible[:10]]
+    else:
+        matches = retrieve(query, time_limit, top_k=10, method=method)
 
     if not matches:
         print("No films match your filters.")
         return
 
-    if local:
-        print("Closest plot matches (ranked by Hybrid RRF):")
-        for rank, (_, film) in enumerate(matches, start=1):
-            print_film(rank, film)
-        return
-
     for rank, (score, film) in enumerate(matches, start=1):
-        print(f"Retrieved [{rank}] {film['title']} | score {score:.4f}")
+        detail = f" | score {score:.4f}" if score is not None else ""
+        print(f"Retrieved [{rank}] {film['title']}{detail}")
 
     prompt = build_prompt(query, time_limit, matches)
     print()
@@ -263,25 +247,29 @@ if __name__ == "__main__":
         action="store_true",
         help="Run retrieval checks on the five-film catalogue.",
     )
-    parser.add_argument("--local", action="store_true", help="Show retrieved films without calling OpenRouter.")
     parser.add_argument("--method", choices=["hybrid", "multi"], default="hybrid",
                         help="Use Hybrid RRF (default) or experimental multi-query RRF.")
     args = parser.parse_args()
-    if args.method == "multi" and (args.local or args.test):
-        parser.error("Multi-query rewriting requires OpenRouter. Omit --local and --test.")
+    if args.method == "multi" and args.test:
+        parser.error("Multi-query rewriting requires OpenRouter. Omit --test.")
 
     if args.test:
         retrieval.use_catalogue("films.json")
         success = run_tests()
         raise SystemExit(0 if success else 1)
 
-    if not os.getenv("FILM_CATALOGUE") and retrieval.catalogue_name != "films_expanded.json":
-        from prepare_data import ensure_catalogue
+    if not os.getenv("OPENROUTER_API_KEY", "").strip():
+        try:
+            key = getpass("OpenRouter API key (hidden, for this session only): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            raise SystemExit("No OpenRouter key provided.") from None
+        if not key:
+            parser.error("An OpenRouter API key is required for recommendations.")
+        os.environ["OPENROUTER_API_KEY"] = key
 
-        catalogue = ensure_catalogue()
-        if catalogue:
-            retrieval.use_catalogue(catalogue)
+    from prepare_data import ensure_catalogue
 
+    retrieval.use_catalogue(ensure_catalogue())
     print(f"Loaded {len(retrieval.films):,} films from {retrieval.catalogue_name}.")
     while True:
         query = input("\nWhat kind of story do you want? (q to quit) ").strip()
@@ -312,4 +300,4 @@ if __name__ == "__main__":
 
             print("Enter a number greater than zero.")
 
-        recommend(query, time_limit, local=args.local, method=args.method)
+        recommend(query, time_limit, method=args.method)
